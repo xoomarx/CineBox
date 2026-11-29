@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBox | Browse</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Cine<span>Box</span></a>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse</a>
+            <a href="charts.html">Top Charts</a>
+            <a href="watchlist.html">Watchlist</a>
+            <a href="about.html">About</a>
+        </nav>
+        <form class="nav-search" action="browse.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Search movies & series..." aria-label="Search">
+        </form>
+        <div id="nav-account" class="nav-account">
+            <a href="login.html" class="btn btn-small">Login</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">Browse Movies &amp; Series</h1>
+
+        <form id="filters" class="filters">
+            <div class="type-toggle">
+                <label><input type="radio" name="type" value="movie" checked> Movies</label>
+                <label><input type="radio" name="type" value="tv"> Series</label>
+            </div>
+            <input type="search" id="query" placeholder="Search by title..." aria-label="Search by title">
+            <select id="genre" aria-label="Genre">
+                <option value="">All genres</option>
+            </select>
+            <input type="number" id="year" placeholder="Year" min="1900" max="2030" aria-label="Year">
+            <select id="rating" aria-label="Minimum rating">
+                <option value="">Any rating</option>
+                <option value="5">5+ ★</option>
+                <option value="6">6+ ★</option>
+                <option value="7">7+ ★</option>
+                <option value="8">8+ ★</option>
+            </select>
+            <select id="sort" aria-label="Sort by">
+                <option value="popularity">Most popular</option>
+                <option value="rating">Highest rated</option>
+                <option value="newest">Newest</option>
+                <option value="title">Title A–Z</option>
+            </select>
+            <button type="reset" class="btn btn-ghost">Clear</button>
+        </form>
+
+        <p id="results-info" class="results-info"></p>
+        <div id="grid" class="grid"></div>
+        <button id="load-more" class="btn load-more" hidden>Load more</button>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 CineBox · Web Programming project</p>
+            <p>Data from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses
+                the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/browse.js"></script>
+</body>
+
+</html>
