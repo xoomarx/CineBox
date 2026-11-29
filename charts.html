@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBox | Top Charts</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Cine<span>Box</span></a>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="charts.html">Top Charts</a>
+      <a href="watchlist.html">Watchlist</a>
+      <a href="about.html">About</a>
+    </nav>
+    <form class="nav-search" action="browse.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search movies & series..." aria-label="Search">
+    </form>
+    <div id="nav-account" class="nav-account">
+      <a href="login.html" class="btn btn-small">Login</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Top Charts</h1>
+
+    <div class="chart-controls">
+      <div id="chart-tabs" class="tabs">
+        <button class="tab active" data-list="top_rated">Top Rated</button>
+        <button class="tab" data-list="popular">Popular</button>
+        <button class="tab" data-list="upcoming" id="upcoming-tab">Upcoming</button>
+      </div>
+      <div class="type-toggle">
+        <label><input type="radio" name="chart-type" value="movie" checked> Movies</label>
+        <label><input type="radio" name="chart-type" value="tv"> Series</label>
+      </div>
+    </div>
+
+    <div id="chart-list" class="chart-list"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 CineBox · Web Programming project</p>
+      <p>Data from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>
