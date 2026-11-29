@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBox | About &amp; Contact</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Cine<span>Box</span></a>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse</a>
+            <a href="charts.html">Top Charts</a>
+            <a href="watchlist.html">Watchlist</a>
+            <a href="about.html">About</a>
+        </nav>
+        <form class="nav-search" action="browse.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Search movies & series..." aria-label="Search">
+        </form>
+        <div id="nav-account" class="nav-account">
+            <a href="login.html" class="btn btn-small">Login</a>
+        </div>
+    </header>
+    <main class="container">
+        <h1 class="page-title">About CineBox</h1>
+        <p class="lead">
+            CineBox helps you find what to watch and keep track of it in one place.
+            Browse real movies and series, read the details, watch trailers, and save
+            titles to your own watchlist.
+        </p>
+
+        <div class="about-grid">
+            <div class="panel">
+                <h3>What you can do</h3>
+                <ul>
+                    <li>Search and filter thousands of titles</li>
+                    <li>See cast, trailers and ratings</li>
+                    <li>Check the top charts</li>
+                    <li>Save a watchlist and write reviews</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h3>Built with</h3>
+                <ul>
+                    <li>HTML &amp; CSS (Grid, Flexbox)</li>
+                    <li>JavaScript (fetch, DOM)</li>
+                    <li>TMDB API for movie data</li>
+                    <li>localStorage for accounts &amp; lists</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">The Team</h2>
+        <div class="about-grid">
+            <div class="panel">
+                <div class="avatar">OT</div>
+                <h3>Omar Teffeha</h3>
+                <p class="muted">Home &amp; Browse pages: navbar, search, poster grid, filters and sorting.</p>
+            </div>
+            <div class="panel">
+                <div class="avatar">CA</div>
+                <h3>Celine Abu Jokh</h3>
+                <p class="muted">Details &amp; Top Charts pages: detail layout, trailer, cast, ranked lists.</p>
+            </div>
+            <div class="panel">
+                <div class="avatar">GR</div>
+                <h3>Giljan Rasbieh</h3>
+                <p class="muted">Login, Watchlist &amp; Contact: forms, validation, localStorage.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Contact Us</h2>
+        <div class="panel contact-form">
+            <form id="contact-form" novalidate>
+                <div class="field">
+                    <label for="contact-name">Name</label>
+                    <input type="text" id="contact-name" autocomplete="name">
+                    <small class="field-error"></small>
+                </div>
+                <div class="field">
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" autocomplete="email">
+                    <small class="field-error"></small>
+                </div>
+                <div class="field">
+                    <label for="contact-subject">Subject</label>
+                    <select id="contact-subject">
+                        <option value="">Choose a subject...</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="bug">Report a problem</option>
+                        <option value="suggestion">Suggest a feature</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <small class="field-error"></small>
+                </div>
+                <div class="field">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" rows="5"></textarea>
+                    <small class="field-error"></small>
+                </div>
+                <button type="submit" class="btn">Send message</button>
+                <p id="contact-success" class="form-success" role="status"></p>
+            </form>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 CineBox · Web Programming project</p>
+            <p>Data from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses
+                the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/about.js"></script>
+</body>
+
+</html>
