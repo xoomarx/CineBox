@@ -1,26 +1,25 @@
 
 function getTitle(item) {
-  return item.title || item.name || "Untitled";
+  return item.title || "Untitled";
 }
 
 function getDate(item) {
-  return item.release_date || item.first_air_date || "";
+  return item.releaseDate || "";
 }
 
 function getYear(item) {
-  return getDate(item).slice(0, 4) || "N/A";
+  return item.year || "N/A";
 }
 
 function formatRating(item) {
-  return item.vote_average ? item.vote_average.toFixed(1) : "–";
+  return item.rating ? item.rating.toFixed(1) : "–";
 }
 
-
-function posterCard(item, type) {
-  const mediaType = item.media_type || type;
+// One poster card. Used on Home, Browse and the "More Like This" row.
+function posterCard(item) {
   return `
-    <a class="card" href="details.html?type=${mediaType}&id=${item.id}">
-      <img src="${imageUrl(item.poster_path)}" alt="${escapeHtml(getTitle(item))} poster" loading="lazy">
+    <a class="card" href="details.html?type=${item.type}&id=${item.id}">
+      <img src="${imageUrl(item.poster)}" alt="${escapeHtml(getTitle(item))} poster" loading="lazy">
       <span class="card-rating">★ ${formatRating(item)}</span>
       <div class="card-info">
         <h3>${escapeHtml(getTitle(item))}</h3>

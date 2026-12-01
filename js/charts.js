@@ -1,16 +1,14 @@
 const tabs = document.querySelectorAll("#chart-tabs .tab");
-const upcomingTab = document.getElementById("upcoming-tab");
 const listBox = document.getElementById("chart-list");
 
 let currentList = "top_rated";
-let latestRequest = 0;
 
 function getType() {
   return document.querySelector('input[name="chart-type"]:checked').value;
 }
 
 function chartRow(item, rank, type) {
-
+  // upcoming titles have no votes yet, so show the release date instead
   const detail = currentList === "upcoming"
     ? "Release: " + (getDate(item) || "TBA")
     : "★ " + formatRating(item);
@@ -18,7 +16,7 @@ function chartRow(item, rank, type) {
   return `
     <a class="chart-row" href="details.html?type=${type}&id=${item.id}">
       <span class="rank">${rank}</span>
-      <img src="${imageUrl(item.poster_path, "w92")}" alt="${escapeHtml(getTitle(item))} poster" loading="lazy">
+      <img src="${imageUrl(item.poster)}" alt="${escapeHtml(getTitle(item))} poster" loading="lazy">
       <div>
         <h3>${escapeHtml(getTitle(item))}</h3>
         <p class="muted">${getYear(item)} · ${detail}</p>
@@ -26,21 +24,29 @@ function chartRow(item, rank, type) {
       </div>
     </a>`;
 }
+
 async function loadChart() {
   const type = getType();
-  upcomingTab.textContent = type === "tv" ? "On The Air" : "Upcoming";
-  const list = type === "tv" && currentList === "upcoming" ? "on_the_air" : currentList;
-
-  const thisRequest = ++latestRequest;
-  listBox.innerHTML = '<p class="message">Loading...</p>';
   try {
-    const data = await tmdb(`/${type}/${list}`);
-    if (thisRequest !== latestRequest) return; 
-    listBox.innerHTML = data.results.map((item, index) => chartRow(item, index + 1, type)).join("");
+    const titles = await loadTitles();
+    let list = titles.filter(item => item.type === type);
+
+    if (currentList === "top_rated") {
+      list = list.filter(item => !item.upcoming).sort((a, b) => b.rating - a.rating);
+    } else if (currentList === "popular") {
+      list = list.filter(item => !item.upcoming).sort((a, b) => b.popularity - a.popularity);
+    } else {
+      list = list.filter(item => item.upcoming).sort((a, b) => getDate(a).localeCompare(getDate(b)));
+    }
+
+    listBox.innerHTML = list.length
+      ? list.slice(0, 20).map((item, index) => chartRow(item, index + 1, type)).join("")
+      : '<p class="message">Nothing here yet.</p>';
   } catch (error) {
     showError(listBox, error);
   }
 }
+
 tabs.forEach(tab => {
   tab.addEventListener("click", () => {
     tabs.forEach(t => t.classList.remove("active"));
