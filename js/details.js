@@ -46,7 +46,7 @@ function reviewFormHtml() {
 function renderDetails(item, similar) {
   const title = escapeHtml(getTitle(item));
   const creator = item.creator;
-  const trailer = item.trailer; // the YouTube video id, or "" if there is none
+  const trailer = item.trailer; 
   const cast = item.cast;
   const backdrop = item.backdrop
     ? `style="background-image: url('${item.backdrop}')"`
@@ -104,7 +104,7 @@ function renderDetails(item, similar) {
     </section>`;
 }
 
-// After logging in, come back to this same title
+
 function loginLink() {
   return "login.html?next=" + encodeURIComponent("details.html" + location.search);
 }
@@ -160,7 +160,7 @@ function setupReviews() {
   renderReviews();
 
   const reviewForm = document.getElementById("review-form");
-  if (!reviewForm) return; // not logged in, so there is no form
+  if (!reviewForm) return; 
 
   reviewForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -196,7 +196,6 @@ async function loadDetails() {
       return;
     }
 
-    // "More Like This" = same type, shares at least one genre, best rated first
     const similar = titles
       .filter(other => other.type === type && other.id !== id &&
         other.genres.some(genre => item.genres.includes(genre)))
