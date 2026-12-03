@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBox | Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Cine<span>Box</span></a>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="charts.html">Top Charts</a>
+      <a href="watchlist.html">Watchlist</a>
+      <a href="about.html">About</a>
+    </nav>
+    <form class="nav-search" action="browse.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Search movies & series..." aria-label="Search">
+    </form>
+    <div id="nav-account" class="nav-account">
+      <a href="login.html" class="btn btn-small">Login</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="form-card">
+      <div class="tabs">
+        <button class="tab active" data-form="login">Login</button>
+        <button class="tab" data-form="register">Register</button>
+      </div>
+
+      <!-- novalidate: we check the fields with our own JavaScript -->
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" autocomplete="email">
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password">
+          <small class="field-error"></small>
+        </div>
+        <p id="login-error" class="form-error"></p>
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <form id="register-form" novalidate hidden>
+        <div class="field">
+          <label for="reg-name">Name</label>
+          <input type="text" id="reg-name" autocomplete="name">
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" autocomplete="email">
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" autocomplete="new-password">
+          <span class="hint">At least 8 characters, with a letter and a number.</span>
+          <small class="field-error"></small>
+        </div>
+        <div class="field">
+          <label for="reg-confirm">Confirm password</label>
+          <input type="password" id="reg-confirm" autocomplete="new-password">
+          <small class="field-error"></small>
+        </div>
+        <button type="submit" class="btn">Create account</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 CineBox · Web Programming project</p>
+      <p>Movie info and images originally from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>, saved in our own JSON file.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
