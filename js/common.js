@@ -39,3 +39,48 @@ function posterCard(item) {
 function showError(container, error) {
   container.innerHTML = `<p class="message error">${escapeHtml(error.message)}</p>`;
 }
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+function setFieldError(input, message) {
+  const error = input.closest(".field").querySelector(".field-error");
+  error.textContent = message;
+  input.classList.toggle("invalid", message !== "");
+  return message === "";
+}
+
+
+document.addEventListener("input", event => {
+  if (event.target.classList.contains("invalid")) setFieldError(event.target, "");
+});
+
+function setupNavbar() {
+  // highlight the link of the page we are on
+  const page = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    if (link.getAttribute("href") === page) link.classList.add("active");
+  });
+
+  
+  const user = getCurrentUser();
+  if (user) {
+    const account = document.getElementById("nav-account");
+    account.innerHTML = `<span>Hi, ${escapeHtml(user.name)}</span>
+      <button id="logout-btn" class="btn btn-small btn-ghost">Logout</button>`;
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      logout();
+      location.href = "index.html";
+    });
+  }
+
+  
+  document.getElementById("menu-toggle").addEventListener("click", () => {
+    document.querySelector(".navbar").classList.toggle("open");
+  });
+
+  // keep the searched words in the navbar search box
+  const query = new URLSearchParams(location.search).get("q");
+  if (query) document.querySelector(".nav-search input").value = query;
+}
+
+setupNavbar();
