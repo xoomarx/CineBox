@@ -1,4 +1,4 @@
-
+// ===== Watchlist page =====
 const watchGrid = document.getElementById("watch-grid");
 const filterTabs = document.querySelectorAll(".watchlist-tabs .tab");
 let currentFilter = "all";
@@ -48,8 +48,7 @@ function render() {
        </div>`;
 }
 
-// One listener on the whole grid handles every card ("event delegation"),
-// so we don't need to add listeners again each time we re-render.
+
 watchGrid.addEventListener("click", event => {
   const card = event.target.closest(".watch-card");
   if (!card) return;
@@ -88,3 +87,5 @@ if (getCurrentUser()) {
 } else {
   document.getElementById("login-prompt").hidden = false;
 }
+
+
