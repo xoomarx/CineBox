@@ -5,6 +5,11 @@ const subjectInput = document.getElementById("contact-subject");
 const messageInput = document.getElementById("contact-message");
 const successText = document.getElementById("contact-success");
 
+const user = getCurrentUser();
+if (user) {
+  nameInput.value = user.name;
+  emailInput.value = user.email;
+}
 
 contactForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -16,7 +21,7 @@ contactForm.addEventListener("submit", event => {
   const okMessage = setFieldError(messageInput, messageInput.value.trim().length < 20 ? "Message must be at least 20 characters." : "");
   if (!okName || !okEmail || !okSubject || !okMessage) return;
 
-  // No server, so we keep the messages in the browser
+  
   const messages = load("cinebox_messages", []);
   messages.push({
     name: nameInput.value.trim(),
