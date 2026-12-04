@@ -27,7 +27,7 @@ function getFilters() {
   };
 }
 
-// Builds the genre list from the titles we have (a Set removes duplicates).
+
 function fillGenres(type) {
   const genres = new Set();
   allTitles.filter(item => item.type === type).forEach(item => {
