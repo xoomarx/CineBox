@@ -8,7 +8,6 @@ function getType() {
 }
 
 function chartRow(item, rank, type) {
-  // upcoming titles have no votes yet, so show the release date instead
   const detail = currentList === "upcoming"
     ? "Release: " + (getDate(item) || "TBA")
     : "★ " + formatRating(item);

@@ -23,7 +23,6 @@ function formatRating(item) {
   return item.rating ? item.rating.toFixed(1) : "–";
 }
 
-// One poster card. Used on Home, Browse and the "More Like This" row.
 function posterCard(item) {
   return `
     <a class="card" href="details.html?type=${item.type}&id=${item.id}">
@@ -55,7 +54,6 @@ document.addEventListener("input", event => {
 });
 
 function setupNavbar() {
-  // highlight the link of the page we are on
   const page = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav-links a").forEach(link => {
     if (link.getAttribute("href") === page) link.classList.add("active");
@@ -78,7 +76,6 @@ function setupNavbar() {
     document.querySelector(".navbar").classList.toggle("open");
   });
 
-  // keep the searched words in the navbar search box
   const query = new URLSearchParams(location.search).get("q");
   if (query) document.querySelector(".nav-search input").value = query;
 }

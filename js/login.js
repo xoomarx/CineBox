@@ -3,7 +3,6 @@ const loginForm = document.getElementById("login-form");
 const registerForm = document.getElementById("register-form");
 const tabs = document.querySelectorAll(".form-card .tab");
 
-// Already logged in? Nothing to do here.
 if (getCurrentUser()) location.replace("watchlist.html");
 
 function showForm(name) {
@@ -15,7 +14,6 @@ function showForm(name) {
 tabs.forEach(tab => tab.addEventListener("click", () => showForm(tab.dataset.form)));
 if (new URLSearchParams(location.search).get("mode") === "register") showForm("register");
 
-// Go back to the page that sent us here, but only to one of OUR pages (never another website).
 function goNext() {
   const next = new URLSearchParams(location.search).get("next");
   const isSafe = next && /^[a-z]+\.html(\?[\w=&-]*)?$/.test(next);
@@ -33,7 +31,6 @@ registerForm.addEventListener("submit", event => {
   const email = emailInput.value.trim().toLowerCase();
   const password = passwordInput.value;
 
-  // Check every field (no early return) so all the errors show at once.
   const okName = setFieldError(nameInput, name.length < 2 ? "Name must be at least 2 characters." : "");
 
   let emailMessage = "";
@@ -51,7 +48,6 @@ registerForm.addEventListener("submit", event => {
   if (!okName || !okEmail || !okPassword || !okConfirm) return;
 
   const users = getUsers();
-  // shortcut: password saved as plain text because there is no server; a real site hashes it on the backend.
   users.push({ name: name, email: email, password: password });
   save("cinebox_users", users);
   setCurrentUser(email);
@@ -73,7 +69,6 @@ loginForm.addEventListener("submit", event => {
 
   const user = getUsers().find(u => u.email === email && u.password === password);
   if (!user) {
-    // same message for both cases, so nobody can find out which emails are registered
     loginError.textContent = "Wrong email or password.";
     return;
   }

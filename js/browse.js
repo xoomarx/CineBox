@@ -6,12 +6,11 @@ const grid = document.getElementById("grid");
 const info = document.getElementById("results-info");
 const loadMoreBtn = document.getElementById("load-more");
 
-const PAGE_SIZE = 24; // how many cards we show before "Load more"
-let allTitles = [];   // filled once from data/titles.json
-let results = [];     // the titles that match the current filters
-let shown = 0;        // how many of "results" are on the screen
+const PAGE_SIZE = 24;
+let allTitles = [];
+let results = [];
+let shown = 0;
 
-// Start with values from the link, e.g. browse.html?q=batman or browse.html?type=tv
 const urlParams = new URLSearchParams(location.search);
 queryInput.value = urlParams.get("q") || "";
 if (urlParams.get("type") === "tv") form.elements.type.value = "tv";
@@ -54,7 +53,6 @@ function getResults(filters) {
   return list;
 }
 
-// Shows the next PAGE_SIZE cards under the ones already on screen.
 function showMore() {
   const next = results.slice(shown, shown + PAGE_SIZE);
   grid.insertAdjacentHTML("beforeend", next.map(posterCard).join(""));
@@ -62,7 +60,6 @@ function showMore() {
   loadMoreBtn.hidden = shown >= results.length;
 }
 
-// Runs every time a filter changes: start again from the first card.
 function showResults() {
   const filters = getFilters();
   results = getResults(filters);
@@ -75,20 +72,17 @@ function showResults() {
   showMore();
 }
 
-// ----- Events -----
-// "input" fires on every key typed and every select/radio change
 form.addEventListener("input", event => {
   if (event.target.name === "type") fillGenres(form.elements.type.value);
   showResults();
 });
 
 form.addEventListener("submit", event => {
-  event.preventDefault(); // pressing Enter should not reload the page
+  event.preventDefault();
   showResults();
 });
 
 form.addEventListener("reset", () => {
-  // the browser clears the inputs right AFTER this event, so we wait one tick
   setTimeout(() => {
     fillGenres(form.elements.type.value);
     showResults();

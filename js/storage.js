@@ -3,7 +3,7 @@ function load(key, fallback) {
     const value = localStorage.getItem(key);
     return value === null ? fallback : JSON.parse(value);
   } catch (error) {
-    return fallback; // broken data or storage blocked: use the default
+    return fallback;
   }
 }
 
@@ -48,7 +48,7 @@ function findInWatchlist(type, id) {
 
 function addToWatchlist(item) {
   const list = getWatchlist();
-  list.unshift(item); // newest at the top
+  list.unshift(item);
   saveWatchlist(list);
 }
 

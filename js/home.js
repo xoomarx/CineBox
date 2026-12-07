@@ -22,14 +22,12 @@ function fillRow(rowId, items) {
 async function loadHome() {
   try {
     const titles = await loadTitles();
-    // upcoming titles are not out yet, so they only appear in Top Charts
     const released = titles.filter(item => !item.upcoming);
 
     const movies = released.filter(item => item.type === "movie")
       .sort((a, b) => b.popularity - a.popularity);
     const series = released.filter(item => item.type === "tv")
       .sort((a, b) => b.popularity - a.popularity);
-    // [...movies] makes a copy, so sorting it doesn't change "movies"
     const topRated = [...movies].sort((a, b) => b.rating - a.rating);
 
     showHero(movies[0]);

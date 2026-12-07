@@ -1,4 +1,3 @@
-// ===== Watchlist page =====
 const watchGrid = document.getElementById("watch-grid");
 const filterTabs = document.querySelectorAll(".watchlist-tabs .tab");
 let currentFilter = "all";
@@ -6,7 +5,7 @@ let currentFilter = "all";
 function matchesFilter(item) {
   if (currentFilter === "all") return true;
   if (currentFilter === "favorites") return item.favorite;
-  return item.status === currentFilter; // "plan" or "watched"
+  return item.status === currentFilter;
 }
 
 function watchCard(item) {

@@ -13,7 +13,6 @@
   --radius: 10px;
 }
 
-/* ---- Reset ---- */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -83,7 +82,6 @@ button:focus-visible {
   margin: 32px 0 20px;
 }
 
-/* ---- Buttons ---- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -124,7 +122,6 @@ button:focus-visible {
   border: 1px solid var(--border);
 }
 
-/* ---- Inputs ---- */
 input:not([type="radio"]):not([type="checkbox"]),
 select,
 textarea {
@@ -148,7 +145,6 @@ textarea:focus {
   border-color: var(--danger) !important;
 }
 
-/* ---- Navbar ---- */
 .navbar {
   position: sticky;
   top: 0;
@@ -246,7 +242,6 @@ textarea:focus {
   }
 }
 
-/* ---- Footer ---- */
 .footer {
   margin-top: 48px;
   padding: 24px 0;
@@ -266,7 +261,6 @@ textarea:focus {
   color: var(--accent);
 }
 
-/* ---- Home: hero banner ---- */
 .hero {
   position: relative;
   min-height: 70vh;
@@ -276,7 +270,6 @@ textarea:focus {
   background: var(--surface) center / cover no-repeat;
 }
 
-/* dark gradient on top of the image so the text stays readable */
 .hero::before {
   content: "";
   position: absolute;
@@ -325,7 +318,6 @@ textarea:focus {
   letter-spacing: 0.5px;
 }
 
-/* ---- Home: horizontal rows ---- */
 .row-section {
   margin: 40px auto;
 }
@@ -356,7 +348,6 @@ textarea:focus {
   scroll-snap-align: start;
 }
 
-/* ---- Poster grid + cards ---- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -416,7 +407,6 @@ textarea:focus {
   font-size: 0.85rem;
 }
 
-/* ---- Browse: filters ---- */
 .filters {
   display: grid;
   grid-template-columns: auto 2fr 1fr 110px 1fr 1fr auto;
@@ -447,7 +437,6 @@ textarea:focus {
   }
 }
 
-/* Movies / Series switch (radio buttons that look like a toggle) */
 .type-toggle {
   display: flex;
   width: fit-content;
@@ -481,7 +470,6 @@ textarea:focus {
   outline-offset: 2px;
 }
 
-/* ---- Tabs (Charts, Login, Watchlist) ---- */
 .tabs {
   display: flex;
   gap: 8px;
@@ -505,7 +493,6 @@ textarea:focus {
   color: var(--accent-text);
 }
 
-/* ---- Details page ---- */
 .details-hero {
   position: relative;
   padding: 48px 0;
@@ -630,7 +617,6 @@ textarea:focus {
   }
 }
 
-/* ---- Reviews ---- */
 .reviews {
   display: grid;
   gap: 12px;
@@ -667,7 +653,6 @@ textarea:focus {
   max-width: 600px;
 }
 
-/* ---- Forms ---- */
 .form-card {
   max-width: 440px;
   margin: 48px auto;
@@ -721,7 +706,6 @@ textarea:focus {
   font-size: 0.8rem;
 }
 
-/* ---- Top Charts ---- */
 .chart-controls {
   display: flex;
   flex-wrap: wrap;
@@ -773,7 +757,6 @@ textarea:focus {
   overflow: hidden;
 }
 
-/* ---- Watchlist ---- */
 .watchlist-tabs {
   margin-bottom: 24px;
 }
@@ -831,7 +814,6 @@ textarea:focus {
   margin-top: 16px;
 }
 
-/* ---- About / Contact ---- */
 .lead {
   font-size: 1.1rem;
   color: var(--muted);
